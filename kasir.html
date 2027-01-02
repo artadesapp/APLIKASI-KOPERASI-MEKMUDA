@@ -413,11 +413,11 @@
                 <div class="border-t pt-3 space-y-2.5">
                     <div>
                         <label class="block font-bold text-slate-600 mb-1">Nama File Aplikasi Akuntansi (.html)</label>
-                        <input id="input-kop-file" type="text" placeholder="Aplikasi Koprasi Mek Muda.html" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-slate-500 font-mono text-[11px]">
+                        <input id="input-kop-file" type="text" placeholder="Aplikasi Koperasi.html" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-slate-500 font-mono text-[11px]">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-600 mb-1">Nama File Kasir Ini (.html)</label>
-                        <input id="input-kasir-file" type="text" placeholder="Kasir_ArtaDes_KOP.html" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-slate-500 font-mono text-[11px]">
+                        <input id="input-kasir-file" type="text" placeholder="Kasir Koperasi.html" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-slate-500 font-mono text-[11px]">
                     </div>
                 </div>
             </div>
@@ -1036,7 +1036,7 @@
                 try { state = JSON.parse(saved); } catch(e) { state = null; }
             }
             if (!state || !Array.isArray(state.persediaan)) {
-                state = { config: { posTitle: 'ArtaDes POS', name: 'Koperasi ArtaDes KOP', address: '', grosirEnabled: true, jurnalEnabled: true, kopFile: 'Aplikasi Koprasi Mek Muda.html', kasirFile: 'Kasir_ArtaDes_KOP.html' }, persediaan: [], kartuStok: [], penjualan: [], jurnal: [], pelanggan: [] };
+                state = { config: { posTitle: 'ArtaDes POS', name: 'Koperasi ArtaDes KOP', address: '', grosirEnabled: true, jurnalEnabled: true, kopFile: 'Aplikasi Koperasi.html', kasirFile: 'Kasir Koperasi.html' }, persediaan: [], kartuStok: [], penjualan: [], jurnal: [], pelanggan: [] };
             }
             if (!Array.isArray(state.pelanggan)) state.pelanggan = [];
             if (!state.config) state.config = {};
@@ -1063,15 +1063,15 @@
             document.title = `${posTitle} — Kasir Terintegrasi`;
         }
         function openAkuntansiApp() {
-            const file = (state.config && state.config.kopFile) ? state.config.kopFile.trim() : 'Aplikasi Koprasi Mek Muda.html';
+            const file = (state.config && state.config.kopFile) ? state.config.kopFile.trim() : 'Aplikasi Koperasi.html';
             window.location.href = file;
         }
         function openTitleModal() {
             document.getElementById('input-pos-title').value = state.config?.posTitle || 'ArtaDes POS';
             document.getElementById('input-coop-name').value = state.config?.name || '';
             document.getElementById('input-coop-address').value = state.config?.address || '';
-            document.getElementById('input-kop-file').value = state.config?.kopFile || 'Aplikasi Koprasi Mek Muda.html';
-            document.getElementById('input-kasir-file').value = state.config?.kasirFile || 'Kasir_ArtaDes_KOP.html';
+            document.getElementById('input-kop-file').value = state.config?.kopFile || 'Aplikasi Koperasi.html';
+            document.getElementById('input-kasir-file').value = state.config?.kasirFile || 'Kasir Koperasi.html';
             document.getElementById('title-modal').classList.remove('hidden');
         }
         function closeTitleModal() { document.getElementById('title-modal').classList.add('hidden'); }
@@ -1080,8 +1080,8 @@
             state.config.posTitle = document.getElementById('input-pos-title').value.trim() || 'ArtaDes POS';
             state.config.name = document.getElementById('input-coop-name').value.trim() || 'Kasir Terintegrasi';
             state.config.address = document.getElementById('input-coop-address').value.trim();
-            state.config.kopFile = document.getElementById('input-kop-file').value.trim() || 'Aplikasi Koprasi Mek Muda.html';
-            state.config.kasirFile = document.getElementById('input-kasir-file').value.trim() || 'Kasir_ArtaDes_KOP.html';
+            state.config.kopFile = document.getElementById('input-kop-file').value.trim() || 'Aplikasi Koperasi.html';
+            state.config.kasirFile = document.getElementById('input-kasir-file').value.trim() || 'Kasir Koperasi.html';
             saveState(); applyHeaderTitle();
             if (lastReceipt) buildReceiptHTML(lastReceipt);
             closeTitleModal(); toast('Judul, alamat & nama file integrasi berhasil diperbarui!');
