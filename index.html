@@ -865,22 +865,28 @@
 
         // ======================== INISIALISASI ========================
         window.onload = function() {
+            const saved = localStorage.getItem(STORAGE_KEY);
             const embeddedEl = document.getElementById('embedded-data');
-            if (embeddedEl && embeddedEl.textContent.trim() !== 'null') {
-                try {
-                    const parsed = JSON.parse(embeddedEl.textContent);
-                    if (parsed && parsed.data) {
-                        state = parsed.data;
-                        IS_READ_ONLY_FILE = !!parsed.readOnly;
-                    }
-                } catch(e) {}
-            } else {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    try { state = JSON.parse(saved); } catch(e) { state = getDefaultState(); }
-                }
-            }
 
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                } catch(e) {
+                    state = getDefaultState();
+                }
+        } else if (embeddedEl && embeddedEl.textContent.trim() !== 'null') {
+            try {
+                const parsed = JSON.parse(embeddedEl.textContent);
+                if (parsed && parsed.data) {
+                    state = parsed.data;
+                    IS_READ_ONLY_FILE = !!parsed.readOnly;
+                }
+            } catch(e) {
+                state = getDefaultState();
+            }
+        } else {
+            state = getDefaultState();
+        }
             applyTheme(state.config.theme || 'merah');
             updateIdentityUI();
             renderNavTabs();
@@ -2466,6 +2472,12 @@
             }
             return tabs + body;
         }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === STORAGE_KEY) {
+                location.reload();
+            }
+        });
     </script>
 
 </body></html>
